@@ -1,0 +1,11 @@
+# Real database password - never push this
+config.properties
+
+# Compiled files
+out/
+bin/
+target/
+*.class
+
+# Personal editor settings
+.idea/workspace.xml
