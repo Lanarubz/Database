@@ -15,7 +15,7 @@ CREATE TABLE Branch(
  city      VARCHAR(30) NOT NULL,
  address   VARCHAR(100) NOT NULL,
  phone     VARCHAR(20),
- type      VARCHAR(20) NOT NULL,
+ type      VARCHAR(60) NOT NULL,
  PRIMARY KEY (branch_id)
 );
 
@@ -43,9 +43,11 @@ CREATE TABLE Supplier(
 -- Warehouse
 CREATE TABLE Warehouse(
  warehouse_id    INT AUTO_INCREMENT,
- name            VARCHAR(30) ,
+ name            VARCHAR(30) NOT NULL,
  location        VARCHAR(30),
- PRIMARY KEY(warehouse_id)
+ branch_id       INT NOT NULL UNIQUE,
+ PRIMARY KEY(warehouse_id),
+ FOREIGN KEY(branch_id) REFERENCES Branch(branch_id)
 );
 
 -- works
@@ -72,10 +74,10 @@ CREATE TABLE Ingredient(
 );
 
 -- Purchase_Order
-CREATE TABLE Purchase_order(
+CREATE TABLE Purchase_Order(
  order_id     INT AUTO_INCREMENT,
- order_date   DATE,
- total_amount NUMERIC(8,2),
+ order_date   DATE NOT NULL,
+ total_amount NUMERIC(10,2),
  supplier_id   INT NOT NULL,
  staff_id     INT NOT NULL,
  warehouse_id INT NOT NULL,
@@ -90,10 +92,10 @@ CREATE TABLE Order_Item (
  order_id       INT,
  order_item_id  INT,
  ingredient_id  INT NOT NULL,
- unit_price     NUMERIC(5,2) NOT NULL,
- quantity       NUMERIC(10,2),
+ unit_price     NUMERIC(8,2) NOT NULL,
+ quantity       NUMERIC(10,2) NOT NULL,
  PRIMARY KEY (order_id, order_item_id),
- FOREIGN KEY (order_id) REFERENCES Purchase_order(order_id) ON DELETE CASCADE,
+ FOREIGN KEY (order_id) REFERENCES Purchase_Order(order_id) ON DELETE CASCADE,
  FOREIGN KEY (ingredient_id) REFERENCES Ingredient(ingredient_id)
 );
 
@@ -117,7 +119,71 @@ CREATE TABLE Order_Item (
 
 
 -- 4. Student A sample data
+INSERT INTO Branch (name, city, address, phone, type) VALUES ('Cookie Container Main', 'Ramallah', 'Main Street', '0590000001', 'Dough preparation and sales');
+INSERT INTO Branch (name, city, address, phone, type) VALUES ('Cookie Container 2', 'Ramallah', 'University Street', '0590000002', 'Baking and sales');
+
+INSERT INTO Staff (name, position, salary, phone, hire_date) VALUES ('Ali Abu Al-rub', 'Manager', 6000.00, '0590000010', '2023-01-01');
+INSERT INTO Staff (name, position, salary, phone, hire_date) VALUES ('Sara Ahmad', 'Baker', 3200.00, '0590000011', '2023-03-15');
+INSERT INTO Staff (name, position, salary, phone, hire_date) VALUES ('Omar Khalil', 'Baker', 3000.00, '0590000012', '2024-02-01');
+INSERT INTO Staff (name, position, salary, phone, hire_date) VALUES ('Lina Saleh', 'Cashier', 2500.00, '0590000013', '2024-06-10');
+INSERT INTO Staff (name, position, salary, phone, hire_date) VALUES ('Yousef Nasser', 'Cashier', 2500.00, '0590000014', '2025-01-20');
+INSERT INTO Staff (name, position, salary, phone, hire_date) VALUES ('Huda Mansour', 'Dough Maker', 2800.00, '0590000015', '2025-04-05');
+
+INSERT INTO Supplier (name, phone, email, address) VALUES ('Golden Flour Company', '0590000020', 'flour@example.com', 'Nablus');
+INSERT INTO Supplier (name, phone, email, address) VALUES ('Sweet Sugar Trading', '0590000021', 'sugar@example.com', 'Ramallah');
+INSERT INTO Supplier (name, phone, email, address) VALUES ('Fresh Dairy Farm', '0590000022', 'dairy@example.com', 'Hebron');
+INSERT INTO Supplier (name, phone, email, address) VALUES ('Choco World', '0590000023', 'choco@example.com', 'Bethlehem');
+
+INSERT INTO Warehouse (name, location, branch_id) VALUES ('Main Warehouse', 'Behind the main branch', 1);
+
+INSERT INTO works (staff_id, branch_id, start_date) VALUES (1, 1, '2023-01-01');
+INSERT INTO works (staff_id, branch_id, start_date) VALUES (1, 2, '2024-02-01');
+INSERT INTO works (staff_id, branch_id, start_date) VALUES (2, 1, '2023-03-15');
+INSERT INTO works (staff_id, branch_id, start_date) VALUES (3, 2, '2024-02-01');
+INSERT INTO works (staff_id, branch_id, start_date) VALUES (4, 1, '2024-06-10');
+INSERT INTO works (staff_id, branch_id, start_date) VALUES (5, 2, '2025-01-20');
+INSERT INTO works (staff_id, branch_id, start_date) VALUES (6, 1, '2025-04-05');
+
+INSERT INTO Ingredient (name, unit, unit_cost, quantity, reorder_level, warehouse_id) VALUES ('Flour', 'kg', 4.00, 120.00, 50.00, 1);
+INSERT INTO Ingredient (name, unit, unit_cost, quantity, reorder_level, warehouse_id) VALUES ('Sugar', 'kg', 3.50, 80.00, 30.00, 1);
+INSERT INTO Ingredient (name, unit, unit_cost, quantity, reorder_level, warehouse_id) VALUES ('Brown Sugar', 'kg', 6.00, 12.00, 20.00, 1);
+INSERT INTO Ingredient (name, unit, unit_cost, quantity, reorder_level, warehouse_id) VALUES ('Butter', 'kg', 28.00, 35.00, 15.00, 1);
+INSERT INTO Ingredient (name, unit, unit_cost, quantity, reorder_level, warehouse_id) VALUES ('Eggs', 'piece', 0.60, 300.00, 100.00, 1);
+INSERT INTO Ingredient (name, unit, unit_cost, quantity, reorder_level, warehouse_id) VALUES ('Milk', 'liter', 6.50, 8.00, 10.00, 1);
+INSERT INTO Ingredient (name, unit, unit_cost, quantity, reorder_level, warehouse_id) VALUES ('Chocolate Chips', 'kg', 32.00, 25.00, 10.00, 1);
+INSERT INTO Ingredient (name, unit, unit_cost, quantity, reorder_level, warehouse_id) VALUES ('Cocoa Powder', 'kg', 45.00, 4.50, 5.00, 1);
+INSERT INTO Ingredient (name, unit, unit_cost, quantity, reorder_level, warehouse_id) VALUES ('Vanilla', 'liter', 60.00, 3.00, 1.00, 1);
+INSERT INTO Ingredient (name, unit, unit_cost, quantity, reorder_level, warehouse_id) VALUES ('Walnuts', 'kg', 55.00, 6.00, 3.00, 1);
 
 
+INSERT INTO Purchase_Order (order_date, supplier_id, staff_id, warehouse_id) VALUES ('2026-09-05', 1, 1, 1);
+INSERT INTO Purchase_Order (order_date, supplier_id, staff_id, warehouse_id) VALUES ('2026-09-12', 2, 1, 1);
+INSERT INTO Purchase_Order (order_date, supplier_id, staff_id, warehouse_id) VALUES ('2026-09-20', 3, 1, 1);
+INSERT INTO Purchase_Order (order_date, supplier_id, staff_id, warehouse_id) VALUES ('2026-10-03', 4, 1, 1);
+INSERT INTO Purchase_Order (order_date, supplier_id, staff_id, warehouse_id) VALUES ('2026-10-18', 1, 1, 1);
+INSERT INTO Purchase_Order (order_date, supplier_id, staff_id, warehouse_id) VALUES ('2026-11-02', 3, 1, 1);
+INSERT INTO Purchase_Order (order_date, supplier_id, staff_id, warehouse_id) VALUES ('2026-11-15', 2, 1, 1);
+INSERT INTO Purchase_Order (order_date, supplier_id, staff_id, warehouse_id) VALUES ('2026-12-06', 4, 1, 1);
+
+INSERT INTO Order_Item (order_id, order_item_id, ingredient_id, unit_price, quantity) VALUES (1, 1, 1, 3.80, 100.00);
+INSERT INTO Order_Item (order_id, order_item_id, ingredient_id, unit_price, quantity) VALUES (2, 1, 2, 3.50, 60.00);
+INSERT INTO Order_Item (order_id, order_item_id, ingredient_id, unit_price, quantity) VALUES (2, 2, 3, 6.00, 20.00);
+INSERT INTO Order_Item (order_id, order_item_id, ingredient_id, unit_price, quantity) VALUES (3, 1, 4, 27.00, 30.00);
+INSERT INTO Order_Item (order_id, order_item_id, ingredient_id, unit_price, quantity) VALUES (3, 2, 5, 0.60, 300.00);
+INSERT INTO Order_Item (order_id, order_item_id, ingredient_id, unit_price, quantity) VALUES (3, 3, 6, 6.50, 20.00);
+INSERT INTO Order_Item (order_id, order_item_id, ingredient_id, unit_price, quantity) VALUES (4, 1, 7, 31.00, 25.00);
+INSERT INTO Order_Item (order_id, order_item_id, ingredient_id, unit_price, quantity) VALUES (4, 2, 8, 45.00, 10.00);
+INSERT INTO Order_Item (order_id, order_item_id, ingredient_id, unit_price, quantity) VALUES (5, 1, 1, 4.00, 150.00);
+INSERT INTO Order_Item (order_id, order_item_id, ingredient_id, unit_price, quantity) VALUES (6, 1, 4, 28.00, 25.00);
+INSERT INTO Order_Item (order_id, order_item_id, ingredient_id, unit_price, quantity) VALUES (6, 2, 5, 0.60, 200.00);
+INSERT INTO Order_Item (order_id, order_item_id, ingredient_id, unit_price, quantity) VALUES (7, 1, 2, 3.50, 80.00);
+INSERT INTO Order_Item (order_id, order_item_id, ingredient_id, unit_price, quantity) VALUES (7, 2, 9, 60.00, 3.00);
+INSERT INTO Order_Item (order_id, order_item_id, ingredient_id, unit_price, quantity) VALUES (8, 1, 7, 32.00, 20.00);
+
+UPDATE Purchase_Order
+SET total_amount = (SELECT SUM(quantity * unit_price)
+                    FROM Order_Item
+                    WHERE Order_Item.order_id = Purchase_Order.order_id)
+WHERE order_id > 0;
 -- 5. Student B sample data
 
