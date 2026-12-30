@@ -49,12 +49,53 @@ CREATE TABLE Warehouse(
 );
 
 -- works
+CREATE TABLE works(
+ staff_id         INT NOT NULL,
+ branch_id        INT NOT NULL,
+ start_date       DATE NOT NULL,
+ PRIMARY KEY(staff_id,branch_id),
+ FOREIGN KEY(staff_id)  REFERENCES Staff(staff_id)   ON DELETE CASCADE ,
+ FOREIGN KEY(branch_id) REFERENCES Branch(branch_id) ON DELETE CASCADE
+);
 
 -- Ingredient
+CREATE TABLE Ingredient(
+ ingredient_id  INT AUTO_INCREMENT,
+ name           VARCHAR(30)   NOT NULL,
+ unit           VARCHAR(30)   NOT NULL,
+ unit_cost      NUMERIC(8,2)  NOT NULL,
+ quantity       NUMERIC(10,2) NOT NULL,
+ reorder_level  NUMERIC(10,2) NOT NULL,
+ warehouse_id   INT           NOT NULL,
+ PRIMARY KEY(ingredient_id),
+ FOREIGN KEY(warehouse_id) REFERENCES Warehouse(warehouse_id) 
+);
 
 -- Purchase_Order
+CREATE TABLE Purchase_order(
+ order_id     INT AUTO_INCREMENT,
+ order_date   DATE,
+ total_amount NUMERIC(8,2),
+ supplier_id   INT NOT NULL,
+ staff_id     INT NOT NULL,
+ warehouse_id INT NOT NULL,
+ PRIMARY KEY(order_id),
+ FOREIGN KEY(supplier_id)  REFERENCES Supplier(supplier_id),
+ FOREIGN KEY(staff_id)     REFERENCES Staff(staff_id),
+ FOREIGN KEY(warehouse_id) REFERENCES Warehouse(warehouse_id)
+);
 
 -- Order_Item
+CREATE TABLE Order_Item (
+ order_id       INT,
+ order_item_id  INT,
+ ingredient_id  INT NOT NULL,
+ unit_price     NUMERIC(5,2) NOT NULL,
+ quantity       NUMERIC(10,2),
+ PRIMARY KEY (order_id, order_item_id),
+ FOREIGN KEY (order_id) REFERENCES Purchase_order(order_id) ON DELETE CASCADE,
+ FOREIGN KEY (ingredient_id) REFERENCES Ingredient(ingredient_id)
+);
 
 
 -- 3. Student B tables
