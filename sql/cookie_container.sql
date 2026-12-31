@@ -332,3 +332,112 @@ SET total_amount = (SELECT SUM(quantity * unit_price)
                     WHERE Sale_Item.sale_id = Sale.sale_id)
 WHERE sale_id > 0;
 
+-- student A queries: 1,2,3,5,6,8,9,10,11,13
+-- student B queries: 4,7,12,14,15,16,17,18,19,20
+USE cookie_container;
+
+-- queries4
+SELECT p.name AS product, c.name AS category, st.quantity
+FROM stocks st
+JOIN Product p  ON p.product_id = st.product_id
+JOIN Category c ON c.category_id = p.category_id
+WHERE st.branch_id = 1
+ORDER BY c.name, p.name;
+
+-- queries7
+SELECT c.name AS category, COUNT(*) AS number_of_products
+FROM stocks st
+JOIN Product p  ON p.product_id = st.product_id
+JOIN Category c ON c.category_id = p.category_id
+WHERE st.branch_id = 1
+GROUP BY c.category_id, c.name
+ORDER BY number_of_products DESC, c.name;
+
+-- queries12
+SELECT pb.batch_id, pb.batch_date, d.name AS dough_type,
+       pb.quantity_produced, d.unit, s.name AS staff_member
+FROM Production_Batch pb
+JOIN Dough_Type d ON d.dough_type_id = pb.dough_type_id
+JOIN Staff s      ON s.staff_id = pb.staff_id
+WHERE pb.batch_date BETWEEN '2026-10-01' AND '2026-12-31'
+ORDER BY pb.batch_date;
+
+-- queries14
+SELECT s.staff_id, s.name,
+       CASE
+         WHEN SUM(sa.total_amount) IS NOT NULL THEN SUM(sa.total_amount)
+         ELSE 0
+       END AS total_sales
+FROM Staff s
+LEFT OUTER JOIN Sale sa ON sa.staff_id = s.staff_id
+                       AND sa.sale_date BETWEEN '2026-12-01' AND '2026-12-31'
+GROUP BY s.staff_id, s.name
+ORDER BY total_sales DESC, s.name;
+
+-- queries15
+SELECT b.name AS branch, AVG(sa.total_amount) AS average_sale
+FROM Sale sa
+JOIN Branch b ON b.branch_id = sa.branch_id
+WHERE sa.sale_date BETWEEN '2026-10-01' AND '2026-12-31'
+GROUP BY b.branch_id, b.name;
+
+-- queries16
+SELECT b.name AS branch, SUM(sa.total_amount) AS total_sales
+FROM Sale sa
+JOIN Branch b ON b.branch_id = sa.branch_id
+WHERE sa.sale_date BETWEEN '2026-10-01' AND '2026-12-31'
+GROUP BY b.branch_id, b.name
+ORDER BY total_sales DESC;
+
+-- queries17
+SELECT c.name AS category, SUM(si.quantity) AS products_sold
+FROM Sale sa
+JOIN Sale_Item si ON si.sale_id = sa.sale_id
+JOIN Product p    ON p.product_id = si.product_id
+JOIN Category c   ON c.category_id = p.category_id
+WHERE sa.sale_date BETWEEN '2026-10-01' AND '2026-12-31'
+GROUP BY c.category_id, c.name
+ORDER BY products_sold DESC;
+
+-- queries18
+WITH product_sales AS
+     (SELECT sa.branch_id, si.product_id, SUM(si.quantity) AS quantity_sold
+      FROM Sale sa
+      JOIN Sale_Item si ON si.sale_id = sa.sale_id
+      GROUP BY sa.branch_id, si.product_id)
+SELECT b.name AS branch, p.name AS product, ps.quantity_sold
+FROM product_sales ps
+JOIN Branch b  ON b.branch_id = ps.branch_id
+JOIN Product p ON p.product_id = ps.product_id
+WHERE (SELECT COUNT(*)
+       FROM product_sales other
+       WHERE other.branch_id = ps.branch_id
+         AND other.quantity_sold > ps.quantity_sold) < 5
+ORDER BY b.branch_id, ps.quantity_sold DESC, p.name;
+
+-- queries19
+WITH staff_total AS
+     (SELECT s.staff_id,
+             CASE
+               WHEN SUM(sa.total_amount) IS NOT NULL THEN SUM(sa.total_amount)
+               ELSE 0
+             END AS total
+      FROM Staff s
+      LEFT OUTER JOIN Sale sa ON sa.staff_id = s.staff_id
+      GROUP BY s.staff_id)
+SELECT s.staff_id, s.name, SUM(sa.total_amount) AS total_sales
+FROM Staff s
+JOIN Sale sa ON sa.staff_id = s.staff_id
+GROUP BY s.staff_id, s.name
+HAVING SUM(sa.total_amount) > (SELECT AVG(total) FROM staff_total)
+ORDER BY total_sales DESC;
+
+-- queries20
+SELECT p.product_id, p.name AS product
+FROM Product p
+WHERE NOT EXISTS (SELECT *
+                  FROM Sale sa
+                  JOIN Sale_Item si ON si.sale_id = sa.sale_id
+                  WHERE si.product_id = p.product_id
+                    AND sa.branch_id = 1)
+ORDER BY p.name;
