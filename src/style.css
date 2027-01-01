@@ -90,3 +90,42 @@
     -fx-alignment: center-left;
     -fx-padding: 0 8px;
 }
+
+.text-field {
+    -fx-pref-width: 240px;
+    -fx-padding: 8px 10px;
+    -fx-background-color: white;
+    -fx-background-radius: 6px;
+    -fx-border-color: #e8d5c4;
+    -fx-border-radius: 6px;
+}
+
+.text-field:focused {
+    -fx-border-color: #cd0e2d;
+}
+
+.main-button,
+.second-button {
+    -fx-padding: 8px 18px;
+    -fx-background-radius: 6px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.main-button {
+    -fx-background-color: #cd0e2d;
+    -fx-text-fill: white;
+}
+
+.main-button:hover {
+    -fx-background-color: #96141d;
+}
+
+.second-button {
+    -fx-background-color: #f0ddd0;
+    -fx-text-fill: #770e12;
+}
+
+.second-button:hover {
+    -fx-background-color: #e5cbb9;
+}

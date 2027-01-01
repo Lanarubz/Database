@@ -5,16 +5,20 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 
 public class BranchScreen extends VBox {
 
     private final TableView<Branch> table = new TableView<>();
+    private final TextField cityField = new TextField();
 
     public BranchScreen() {
         getStyleClass().add("screen");
@@ -23,9 +27,28 @@ public class BranchScreen extends VBox {
         title.getStyleClass().add("screen-title");
 
         createTable();
-        getChildren().addAll(title, table);
+        getChildren().addAll(title, createSearchBar(), table);
 
         loadBranches();
+    }
+
+    // The city box and the two buttons above the table
+    private HBox createSearchBar() {
+        cityField.setPromptText("Type a city");
+        cityField.setOnAction(event -> loadBranches());
+
+        Button searchButton = new Button("Search");
+        searchButton.getStyleClass().add("main-button");
+        searchButton.setOnAction(event -> loadBranches());
+
+        Button showAllButton = new Button("Show All");
+        showAllButton.getStyleClass().add("second-button");
+        showAllButton.setOnAction(event -> {
+            cityField.clear();
+            loadBranches();
+        });
+
+        return new HBox(10, cityField, searchButton, showAllButton);
     }
 
     // Creates the columns. The second word must match a getter in Branch
@@ -48,15 +71,20 @@ public class BranchScreen extends VBox {
         table.getColumns().add(column);
     }
 
-    // Reads all branches from MySQL and puts them in the table
+    // Query 1: branches in a city. An empty city box shows all branches
     private void loadBranches() {
         table.getItems().clear();
 
-        String sql = "SELECT branch_id, name, city, address, phone, type FROM Branch ORDER BY branch_id";
+        String sql = "SELECT branch_id, name, city, address, phone, type "
+                + "FROM Branch "
+                + "WHERE city LIKE ? "
+                + "ORDER BY branch_id";
 
         try (Connection connection = DatabaseConnection.getConnection();
-             PreparedStatement statement = connection.prepareStatement(sql);
-             ResultSet result = statement.executeQuery()) {
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setString(1, "%" + cityField.getText().trim() + "%");
+            ResultSet result = statement.executeQuery();
 
             while (result.next()) {
                 Branch branch = new Branch(
