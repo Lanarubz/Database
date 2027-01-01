@@ -143,3 +143,12 @@
 .date-picker .text-field {
     -fx-pref-width: 120px;
 }
+
+.combo-box {
+    -fx-pref-width: 240px;
+    -fx-background-color: white;
+    -fx-background-radius: 6px;
+    -fx-border-color: #e8d5c4;
+    -fx-border-radius: 6px;
+    -fx-padding: 3px;
+}
