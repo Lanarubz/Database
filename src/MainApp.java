@@ -49,12 +49,12 @@ public class MainApp extends Application {
 
         // Student B screens
         addMenuHeading(menu, "PRODUCTION & SALES");
-        addMenuButton(menu, "Products", () -> showComingSoon("Products"));
-        addMenuButton(menu, "Production", () -> showComingSoon("Production"));
-        addMenuButton(menu, "Branch Stock", () -> showComingSoon("Branch Stock"));
-        addMenuButton(menu, "Customers", () -> showComingSoon("Customers"));
-        addMenuButton(menu, "New Sale", () -> showComingSoon("New Sale"));
-        addMenuButton(menu, "Sales Reports", () -> showComingSoon("Sales Reports"));
+        addMenuButton(menu, "Products", () -> showScreen(new ProductScreen()));
+        addMenuButton(menu, "Production", () -> showScreen(new ProductionScreen()));
+        addMenuButton(menu, "Branch Stock", () -> showScreen(new StockScreen()));
+        addMenuButton(menu, "Customers", () -> showScreen(new CustomerScreen()));
+        addMenuButton(menu, "New Sale", () -> showScreen(new SaleScreen()));
+        addMenuButton(menu, "Sales Reports", () -> showScreen(new ReportScreen()));
 
         return menu;
     }
