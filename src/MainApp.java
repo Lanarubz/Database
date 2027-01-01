@@ -45,7 +45,7 @@ public class MainApp extends Application {
         addMenuButton(menu, "Suppliers", () -> showScreen(new SupplierScreen()));
         addMenuButton(menu, "Ingredients", () -> showScreen(new IngredientScreen()));
         addMenuButton(menu, "Purchase Orders", () -> showScreen(new PurchaseOrderScreen()));
-        addMenuButton(menu, "Purchase Reports", () -> showComingSoon("Purchase Reports"));
+        addMenuButton(menu, "Purchase Reports", () -> showScreen(new PurchaseReportScreen()));
 
         // Student B screens
         addMenuHeading(menu, "PRODUCTION & SALES");
