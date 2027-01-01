@@ -1,0 +1,58 @@
+/* Cookie Container colors: red, dark red and cream */
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 14px;
+    -fx-background-color: #fff8ee;
+}
+
+.side-menu {
+    -fx-background-color: #770e12;
+    -fx-pref-width: 230px;
+    -fx-spacing: 2px;
+}
+
+.logo-box {
+    -fx-background-color: linear-gradient(from 0px 0px to 46px 0px, repeat, #cd0e2d 0%, #cd0e2d 50%, #770e12 50%, #770e12 100%);
+    -fx-alignment: center;
+    -fx-padding: 12px;
+}
+
+.logo-circle {
+    -fx-background-color: #fff8ee;
+    -fx-background-radius: 60px;
+    -fx-padding: 5px;
+    -fx-max-width: 106px;
+    -fx-max-height: 106px;
+}
+
+.side-heading {
+    -fx-text-fill: #f2b5b5;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 12px 0 3px 22px;
+}
+
+.side-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #fff8ee;
+    -fx-alignment: center-left;
+    -fx-padding: 7px 22px;
+    -fx-background-radius: 0;
+    -fx-cursor: hand;
+}
+
+.side-button:hover {
+    -fx-background-color: #96141d;
+}
+
+.side-button.active {
+    -fx-background-color: #fff8ee;
+    -fx-text-fill: #cd0e2d;
+    -fx-font-weight: bold;
+}
+
+.screen-title {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #cd0e2d;
+}

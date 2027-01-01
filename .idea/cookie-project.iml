@@ -9,21 +9,20 @@
     <orderEntry type="module-library">
       <library>
         <CLASSES>
-          <root url="file://$MODULE_DIR$" />
+          <root url="jar://$MODULE_DIR$/lib/mysql-connector-j-26.10.0.jar!/" />
         </CLASSES>
         <JAVADOC />
-        <SOURCES>
-          <root url="file://$MODULE_DIR$/src" />
-        </SOURCES>
+        <SOURCES />
       </library>
     </orderEntry>
     <orderEntry type="module-library">
       <library>
         <CLASSES>
-          <root url="jar://$MODULE_DIR$/lib/mysql-connector-j-26.10.0.jar!/" />
+          <root url="file://$USER_HOME$/javafx-sdk-27/lib" />
         </CLASSES>
         <JAVADOC />
         <SOURCES />
+        <jarDirectory url="file://$USER_HOME$/javafx-sdk-27/lib" recursive="false" />
       </library>
     </orderEntry>
     <orderEntry type="sourceFolder" forTests="false" />
