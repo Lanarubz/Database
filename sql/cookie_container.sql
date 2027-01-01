@@ -102,20 +102,95 @@ CREATE TABLE Order_Item (
 
 -- 3. Student B tables
 -- Category
+CREATE TABLE Category(
+ category_id INT AUTO_INCREMENT,
+ name        VARCHAR(30) NOT NULL,
+ description VARCHAR(100),
+ PRIMARY KEY(category_id)
+);
 
 -- Dough_Type
+CREATE TABLE Dough_Type(
+ dough_type_id INT AUTO_INCREMENT,
+ name          VARCHAR(30) NOT NULL,
+ unit          VARCHAR(30) NOT NULL,
+ PRIMARY KEY(dough_type_id)
+);
 
 -- Customer
+CREATE TABLE Customer(
+ customer_id INT AUTO_INCREMENT,
+ name        VARCHAR(30) NOT NULL,
+ phone       VARCHAR(20),
+ email       VARCHAR(40),
+ PRIMARY KEY(customer_id)
+);
 
 -- Product
+CREATE TABLE Product(
+ product_id    INT AUTO_INCREMENT,
+ name          VARCHAR(30)  NOT NULL,
+ description   VARCHAR(100),
+ price         NUMERIC(8,2) NOT NULL,
+ category_id   INT NOT NULL,
+ dough_type_id INT NOT NULL,
+ PRIMARY KEY(product_id),
+ FOREIGN KEY(category_id)   REFERENCES Category(category_id),
+ FOREIGN KEY(dough_type_id) REFERENCES Dough_Type(dough_type_id)
+);
 
 -- Production_Batch
+CREATE TABLE Production_Batch(
+ batch_id          INT AUTO_INCREMENT,
+ batch_date        DATE NOT NULL,
+ quantity_produced NUMERIC(10,2) NOT NULL,
+ dough_type_id     INT NOT NULL,
+ branch_id         INT NOT NULL,
+ staff_id          INT NOT NULL,
+ PRIMARY KEY(batch_id),
+ FOREIGN KEY(dough_type_id) REFERENCES Dough_Type(dough_type_id),
+ FOREIGN KEY(branch_id)     REFERENCES Branch(branch_id),
+ FOREIGN KEY(staff_id)      REFERENCES Staff(staff_id)
+);
 
 -- stocks
+CREATE TABLE stocks(
+ branch_id     INT NOT NULL,
+ product_id    INT NOT NULL,
+ quantity      INT NOT NULL,
+ reorder_level INT NOT NULL,
+ last_updated  DATE,
+ PRIMARY KEY(branch_id, product_id),
+ FOREIGN KEY(branch_id)  REFERENCES Branch(branch_id)   ON DELETE CASCADE,
+ FOREIGN KEY(product_id) REFERENCES Product(product_id) ON DELETE CASCADE
+);
 
 -- Sale
+CREATE TABLE Sale(
+ sale_id        INT AUTO_INCREMENT,
+ sale_date      DATE NOT NULL,
+ payment_method VARCHAR(20) NOT NULL,
+ total_amount   NUMERIC(10,2),
+ customer_id    INT NOT NULL,
+ staff_id       INT NOT NULL,
+ branch_id      INT NOT NULL,
+ PRIMARY KEY(sale_id),
+ FOREIGN KEY(customer_id) REFERENCES Customer(customer_id),
+ FOREIGN KEY(staff_id)    REFERENCES Staff(staff_id),
+ FOREIGN KEY(branch_id)   REFERENCES Branch(branch_id)
+);
 
 -- Sale_Item
+CREATE TABLE Sale_Item(
+ sale_id      INT,
+ sale_item_id INT,
+ product_id   INT NOT NULL,
+ unit_price   NUMERIC(8,2) NOT NULL,
+ quantity     INT NOT NULL,
+ PRIMARY KEY(sale_id, sale_item_id),
+ FOREIGN KEY(sale_id)    REFERENCES Sale(sale_id) ON DELETE CASCADE,
+ FOREIGN KEY(product_id) REFERENCES Product(product_id)
+);
 
 
 -- 4. Student A sample data
@@ -186,4 +261,183 @@ SET total_amount = (SELECT SUM(quantity * unit_price)
                     WHERE Order_Item.order_id = Purchase_Order.order_id)
 WHERE order_id > 0;
 -- 5. Student B sample data
+INSERT INTO Category (name, description) VALUES ('Classic Cookies', 'Traditional everyday cookies');
+INSERT INTO Category (name, description) VALUES ('Filled Cookies', 'Cookies with a soft filling');
+INSERT INTO Category (name, description) VALUES ('Special Cookies', 'Premium and seasonal cookies');
 
+INSERT INTO Dough_Type (name, unit) VALUES ('Vanilla Dough', 'kg');
+INSERT INTO Dough_Type (name, unit) VALUES ('Chocolate Dough', 'kg');
+INSERT INTO Dough_Type (name, unit) VALUES ('Brown Sugar Dough', 'kg');
+
+INSERT INTO Customer (name, phone, email) VALUES ('Ahmad Hasan', '0590000030', 'ahmad@example.com');
+INSERT INTO Customer (name, phone, email) VALUES ('Rana Odeh', '0590000031', 'rana@example.com');
+INSERT INTO Customer (name, phone, email) VALUES ('Khaled Zaid', '0590000032', NULL);
+INSERT INTO Customer (name, phone, email) VALUES ('Dana Qasem', '0590000033', 'dana@example.com');
+INSERT INTO Customer (name, phone, email) VALUES ('Sami Awad', '0590000034', NULL);
+
+INSERT INTO Product (name, description, price, category_id, dough_type_id) VALUES ('Chocolate Chip Cookie', 'Vanilla cookie with chocolate chips', 5.00, 1, 1);
+INSERT INTO Product (name, description, price, category_id, dough_type_id) VALUES ('Sugar Cookie', 'Simple vanilla sugar cookie', 4.00, 1, 1);
+INSERT INTO Product (name, description, price, category_id, dough_type_id) VALUES ('Double Chocolate Cookie', 'Chocolate cookie with chocolate chips', 6.00, 1, 2);
+INSERT INTO Product (name, description, price, category_id, dough_type_id) VALUES ('Chocolate Filled Cookie', 'Chocolate cookie with a melted center', 8.00, 2, 2);
+INSERT INTO Product (name, description, price, category_id, dough_type_id) VALUES ('Walnut Cookie', 'Brown sugar cookie with walnuts', 7.00, 3, 3);
+INSERT INTO Product (name, description, price, category_id, dough_type_id) VALUES ('Brown Sugar Cookie', 'Soft and chewy brown sugar cookie', 5.50, 3, 3);
+
+INSERT INTO Production_Batch (batch_date, quantity_produced, dough_type_id, branch_id, staff_id) VALUES ('2026-10-05', 20.00, 1, 1, 6);
+INSERT INTO Production_Batch (batch_date, quantity_produced, dough_type_id, branch_id, staff_id) VALUES ('2026-10-06', 15.00, 2, 1, 6);
+INSERT INTO Production_Batch (batch_date, quantity_produced, dough_type_id, branch_id, staff_id) VALUES ('2026-10-20', 12.50, 3, 1, 6);
+INSERT INTO Production_Batch (batch_date, quantity_produced, dough_type_id, branch_id, staff_id) VALUES ('2026-11-04', 25.00, 1, 1, 6);
+INSERT INTO Production_Batch (batch_date, quantity_produced, dough_type_id, branch_id, staff_id) VALUES ('2026-11-18', 18.00, 2, 1, 2);
+INSERT INTO Production_Batch (batch_date, quantity_produced, dough_type_id, branch_id, staff_id) VALUES ('2026-12-08', 16.00, 3, 1, 6);
+
+INSERT INTO stocks (branch_id, product_id, quantity, reorder_level, last_updated) VALUES (1, 1, 80, 20, '2026-12-20');
+INSERT INTO stocks (branch_id, product_id, quantity, reorder_level, last_updated) VALUES (1, 2, 50, 20, '2026-12-20');
+INSERT INTO stocks (branch_id, product_id, quantity, reorder_level, last_updated) VALUES (1, 3, 40, 20, '2026-12-20');
+INSERT INTO stocks (branch_id, product_id, quantity, reorder_level, last_updated) VALUES (1, 4, 30, 20, '2026-12-20');
+INSERT INTO stocks (branch_id, product_id, quantity, reorder_level, last_updated) VALUES (1, 5, 12, 20, '2026-12-20');
+INSERT INTO stocks (branch_id, product_id, quantity, reorder_level, last_updated) VALUES (1, 6, 45, 20, '2026-12-20');
+INSERT INTO stocks (branch_id, product_id, quantity, reorder_level, last_updated) VALUES (2, 1, 60, 20, '2026-12-20');
+INSERT INTO stocks (branch_id, product_id, quantity, reorder_level, last_updated) VALUES (2, 2, 15, 20, '2026-12-20');
+INSERT INTO stocks (branch_id, product_id, quantity, reorder_level, last_updated) VALUES (2, 3, 35, 20, '2026-12-20');
+INSERT INTO stocks (branch_id, product_id, quantity, reorder_level, last_updated) VALUES (2, 4, 10, 20, '2026-12-20');
+INSERT INTO stocks (branch_id, product_id, quantity, reorder_level, last_updated) VALUES (2, 5, 25, 20, '2026-12-20');
+INSERT INTO stocks (branch_id, product_id, quantity, reorder_level, last_updated) VALUES (2, 6, 30, 20, '2026-12-20');
+
+INSERT INTO Sale (sale_date, payment_method, customer_id, staff_id, branch_id) VALUES ('2026-10-07', 'Cash', 1, 4, 1);
+INSERT INTO Sale (sale_date, payment_method, customer_id, staff_id, branch_id) VALUES ('2026-10-15', 'Card', 2, 5, 2);
+INSERT INTO Sale (sale_date, payment_method, customer_id, staff_id, branch_id) VALUES ('2026-10-28', 'Cash', 3, 4, 1);
+INSERT INTO Sale (sale_date, payment_method, customer_id, staff_id, branch_id) VALUES ('2026-11-06', 'Card', 1, 5, 2);
+INSERT INTO Sale (sale_date, payment_method, customer_id, staff_id, branch_id) VALUES ('2026-11-20', 'Cash', 4, 4, 1);
+INSERT INTO Sale (sale_date, payment_method, customer_id, staff_id, branch_id) VALUES ('2026-12-02', 'Card', 5, 5, 2);
+INSERT INTO Sale (sale_date, payment_method, customer_id, staff_id, branch_id) VALUES ('2026-12-12', 'Cash', 2, 4, 1);
+INSERT INTO Sale (sale_date, payment_method, customer_id, staff_id, branch_id) VALUES ('2026-12-19', 'Card', 4, 5, 2);
+
+INSERT INTO Sale_Item (sale_id, sale_item_id, product_id, unit_price, quantity) VALUES (1, 1, 1, 5.00, 6);
+INSERT INTO Sale_Item (sale_id, sale_item_id, product_id, unit_price, quantity) VALUES (1, 2, 2, 4.00, 4);
+INSERT INTO Sale_Item (sale_id, sale_item_id, product_id, unit_price, quantity) VALUES (2, 1, 3, 6.00, 5);
+INSERT INTO Sale_Item (sale_id, sale_item_id, product_id, unit_price, quantity) VALUES (3, 1, 4, 8.00, 3);
+INSERT INTO Sale_Item (sale_id, sale_item_id, product_id, unit_price, quantity) VALUES (3, 2, 1, 5.00, 2);
+INSERT INTO Sale_Item (sale_id, sale_item_id, product_id, unit_price, quantity) VALUES (4, 1, 5, 7.00, 4);
+INSERT INTO Sale_Item (sale_id, sale_item_id, product_id, unit_price, quantity) VALUES (4, 2, 6, 5.50, 4);
+INSERT INTO Sale_Item (sale_id, sale_item_id, product_id, unit_price, quantity) VALUES (5, 1, 2, 4.00, 10);
+INSERT INTO Sale_Item (sale_id, sale_item_id, product_id, unit_price, quantity) VALUES (6, 1, 1, 5.00, 12);
+INSERT INTO Sale_Item (sale_id, sale_item_id, product_id, unit_price, quantity) VALUES (6, 2, 3, 6.00, 6);
+INSERT INTO Sale_Item (sale_id, sale_item_id, product_id, unit_price, quantity) VALUES (6, 3, 4, 8.00, 2);
+INSERT INTO Sale_Item (sale_id, sale_item_id, product_id, unit_price, quantity) VALUES (7, 1, 6, 5.50, 5);
+INSERT INTO Sale_Item (sale_id, sale_item_id, product_id, unit_price, quantity) VALUES (8, 1, 5, 7.00, 3);
+INSERT INTO Sale_Item (sale_id, sale_item_id, product_id, unit_price, quantity) VALUES (8, 2, 1, 5.00, 5);
+
+UPDATE Sale
+SET total_amount = (SELECT SUM(quantity * unit_price)
+                    FROM Sale_Item
+                    WHERE Sale_Item.sale_id = Sale.sale_id)
+WHERE sale_id > 0;
+
+-- student A queries: 1,2,3,5,6,8,9,10,11,13
+-- student B queries: 4,7,12,14,15,16,17,18,19,20
+USE cookie_container;
+
+-- queries4
+SELECT p.name AS product, c.name AS category, st.quantity
+FROM stocks st
+JOIN Product p  ON p.product_id = st.product_id
+JOIN Category c ON c.category_id = p.category_id
+WHERE st.branch_id = 1
+ORDER BY c.name, p.name;
+
+-- queries7
+SELECT c.name AS category, COUNT(*) AS number_of_products
+FROM stocks st
+JOIN Product p  ON p.product_id = st.product_id
+JOIN Category c ON c.category_id = p.category_id
+WHERE st.branch_id = 1
+GROUP BY c.category_id, c.name
+ORDER BY number_of_products DESC, c.name;
+
+-- queries12
+SELECT pb.batch_id, pb.batch_date, d.name AS dough_type,
+       pb.quantity_produced, d.unit, s.name AS staff_member
+FROM Production_Batch pb
+JOIN Dough_Type d ON d.dough_type_id = pb.dough_type_id
+JOIN Staff s      ON s.staff_id = pb.staff_id
+WHERE pb.batch_date BETWEEN '2026-10-01' AND '2026-12-31'
+ORDER BY pb.batch_date;
+
+-- queries14
+SELECT s.staff_id, s.name,
+       CASE
+         WHEN SUM(sa.total_amount) IS NOT NULL THEN SUM(sa.total_amount)
+         ELSE 0
+       END AS total_sales
+FROM Staff s
+LEFT OUTER JOIN Sale sa ON sa.staff_id = s.staff_id
+                       AND sa.sale_date BETWEEN '2026-12-01' AND '2026-12-31'
+GROUP BY s.staff_id, s.name
+ORDER BY total_sales DESC, s.name;
+
+-- queries15
+SELECT b.name AS branch, AVG(sa.total_amount) AS average_sale
+FROM Sale sa
+JOIN Branch b ON b.branch_id = sa.branch_id
+WHERE sa.sale_date BETWEEN '2026-10-01' AND '2026-12-31'
+GROUP BY b.branch_id, b.name;
+
+-- queries16
+SELECT b.name AS branch, SUM(sa.total_amount) AS total_sales
+FROM Sale sa
+JOIN Branch b ON b.branch_id = sa.branch_id
+WHERE sa.sale_date BETWEEN '2026-10-01' AND '2026-12-31'
+GROUP BY b.branch_id, b.name
+ORDER BY total_sales DESC;
+
+-- queries17
+SELECT c.name AS category, SUM(si.quantity) AS products_sold
+FROM Sale sa
+JOIN Sale_Item si ON si.sale_id = sa.sale_id
+JOIN Product p    ON p.product_id = si.product_id
+JOIN Category c   ON c.category_id = p.category_id
+WHERE sa.sale_date BETWEEN '2026-10-01' AND '2026-12-31'
+GROUP BY c.category_id, c.name
+ORDER BY products_sold DESC;
+
+-- queries18
+WITH product_sales AS
+     (SELECT sa.branch_id, si.product_id, SUM(si.quantity) AS quantity_sold
+      FROM Sale sa
+      JOIN Sale_Item si ON si.sale_id = sa.sale_id
+      GROUP BY sa.branch_id, si.product_id)
+SELECT b.name AS branch, p.name AS product, ps.quantity_sold
+FROM product_sales ps
+JOIN Branch b  ON b.branch_id = ps.branch_id
+JOIN Product p ON p.product_id = ps.product_id
+WHERE (SELECT COUNT(*)
+       FROM product_sales other
+       WHERE other.branch_id = ps.branch_id
+         AND other.quantity_sold > ps.quantity_sold) < 5
+ORDER BY b.branch_id, ps.quantity_sold DESC, p.name;
+
+-- queries19
+WITH staff_total AS
+     (SELECT s.staff_id,
+             CASE
+               WHEN SUM(sa.total_amount) IS NOT NULL THEN SUM(sa.total_amount)
+               ELSE 0
+             END AS total
+      FROM Staff s
+      LEFT OUTER JOIN Sale sa ON sa.staff_id = s.staff_id
+      GROUP BY s.staff_id)
+SELECT s.staff_id, s.name, SUM(sa.total_amount) AS total_sales
+FROM Staff s
+JOIN Sale sa ON sa.staff_id = s.staff_id
+GROUP BY s.staff_id, s.name
+HAVING SUM(sa.total_amount) > (SELECT AVG(total) FROM staff_total)
+ORDER BY total_sales DESC;
+
+-- queries20
+SELECT p.product_id, p.name AS product
+FROM Product p
+WHERE NOT EXISTS (SELECT *
+                  FROM Sale sa
+                  JOIN Sale_Item si ON si.sale_id = sa.sale_id
+                  WHERE si.product_id = p.product_id
+                    AND sa.branch_id = 1)
+ORDER BY p.name;
