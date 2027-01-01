@@ -200,3 +200,116 @@
 .axis-minor-tick-mark {
     -fx-stroke: transparent;
 }
+
+/* Dashboard */
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 12px;
+    -fx-border-color: #e8d5c4;
+    -fx-border-radius: 12px;
+    -fx-padding: 12px 10px;
+    -fx-pref-width: 190px;
+}
+
+.card-circle {
+    -fx-fill: #cd0e2d;
+}
+
+.card-icon {
+    -fx-fill: white;
+}
+
+.card-name {
+    -fx-font-size: 12px;
+    -fx-text-fill: #7a5a4a;
+}
+
+.card-value {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #770e12;
+}
+
+.chart-series-line {
+    -fx-stroke: #cd0e2d;
+    -fx-stroke-width: 3px;
+}
+
+.chart-line-symbol {
+    -fx-background-color: #cd0e2d, white;
+    -fx-background-insets: 0, 2;
+    -fx-background-radius: 6px;
+    -fx-padding: 5px;
+}
+
+.default-color0.chart-pie { -fx-pie-color: #cd0e2d; }
+.default-color1.chart-pie { -fx-pie-color: #770e12; }
+.default-color2.chart-pie { -fx-pie-color: #e9a13b; }
+.default-color3.chart-pie { -fx-pie-color: #e58a97; }
+
+.chart-pie {
+    -fx-border-color: white;
+    -fx-border-width: 2px;
+}
+
+.chart-legend {
+    -fx-background-color: transparent;
+}
+
+/* Home page */
+.home-banner {
+    -fx-background-color: linear-gradient(from 0px 0px to 92px 0px, repeat, #cd0e2d 0%, #cd0e2d 50%, #770e12 50%, #770e12 100%);
+    -fx-pref-height: 260px;
+}
+
+.home-panel {
+    -fx-background-color: #fff8ee;
+    -fx-background-radius: 16px;
+    -fx-alignment: center-left;
+    -fx-padding: 22px 40px 22px 28px;
+    -fx-max-width: 540px;
+    -fx-max-height: 164px;
+}
+
+.home-name {
+    -fx-font-size: 34px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #cd0e2d;
+}
+
+.home-slogan {
+    -fx-font-size: 18px;
+    -fx-text-fill: #770e12;
+}
+
+.home-content {
+    -fx-padding: 28px 32px;
+    -fx-spacing: 24px;
+}
+
+.home-button {
+    -fx-background-color: white;
+    -fx-background-radius: 10px;
+    -fx-border-color: #e8d5c4;
+    -fx-border-radius: 10px;
+    -fx-alignment: center-left;
+    -fx-padding: 18px;
+    -fx-pref-width: 258px;
+    -fx-cursor: hand;
+}
+
+.home-button:hover,
+.home-button:focused {
+    -fx-border-color: #cd0e2d;
+    -fx-background-color: #fff1f1;
+}
+
+.home-button-title {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #770e12;
+}
+
+.home-button-text {
+    -fx-text-fill: #7a5a4a;
+}

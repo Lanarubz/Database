@@ -19,7 +19,7 @@ public class MainApp extends Application {
     @Override
     public void start(Stage stage) {
         root.setLeft(createMenu());
-        showWelcome();
+        openScreen("Home");
 
         Scene scene = new Scene(root, 1100, 700);
         scene.getStylesheets().add(getClass().getResource("style.css").toExternalForm());
@@ -35,8 +35,8 @@ public class MainApp extends Application {
         menu.getStyleClass().add("side-menu");
 
         menu.getChildren().add(createLogo());
-
-        addMenuButton(menu, "Dashboard", () -> showComingSoon("Dashboard"));
+        addMenuButton(menu, "Home", () -> showScreen(new WelcomeScreen(this::openScreen)));
+        addMenuButton(menu, "Dashboard", () -> showScreen(new DashboardScreen()));
 
         // Student A screens
         addMenuHeading(menu, "STAFF & PURCHASING");
@@ -104,8 +104,15 @@ public class MainApp extends Application {
         root.setCenter(screen);
     }
 
-    private void showWelcome() {
-        showMessage("Welcome to Cookie Container", "Choose a screen from the menu.");
+    // Opens a screen by clicking its menu button from the code
+    private void openScreen(String name) {
+        VBox menu = (VBox) root.getLeft();
+
+        for (Node node : menu.getChildren()) {
+            if (node instanceof Button button && button.getText().equals(name)) {
+                button.fire();
+            }
+        }
     }
 
     // Used until the real screen is ready
