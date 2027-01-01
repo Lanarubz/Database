@@ -43,8 +43,8 @@ public class MainApp extends Application {
         addMenuButton(menu, "Branches", () -> showScreen(new BranchScreen()));
         addMenuButton(menu, "Staff", () -> showScreen(new StaffScreen()));
         addMenuButton(menu, "Suppliers", () -> showScreen(new SupplierScreen()));
-        addMenuButton(menu, "Ingredients", () -> showComingSoon("Ingredients"));
-        addMenuButton(menu, "Purchase Orders", () -> showComingSoon("Purchase Orders"));
+        addMenuButton(menu, "Ingredients", () -> showScreen(new IngredientScreen()));
+        addMenuButton(menu, "Purchase Orders", () -> showScreen(new PurchaseOrderScreen()));
         addMenuButton(menu, "Purchase Reports", () -> showComingSoon("Purchase Reports"));
 
         // Student B screens

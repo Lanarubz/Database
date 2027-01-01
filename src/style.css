@@ -152,3 +152,22 @@
     -fx-border-radius: 6px;
     -fx-padding: 3px;
 }
+
+/* Ingredients that are running low */
+.table-row-cell.low-stock {
+    -fx-background-color: #ffe3a8;
+}
+
+.table-row-cell.low-stock:selected {
+    -fx-background-color: #cd0e2d;
+}
+
+.total-label {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #cd0e2d;
+}
+
+.text-field.small-field {
+    -fx-pref-width: 110px;
+}

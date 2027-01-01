@@ -1,3 +1,4 @@
+// Holds the information of one supplier. One row in the Supplier table = one Supplier object
 public class Supplier {
 
     private int supplierId;
@@ -6,6 +7,7 @@ public class Supplier {
     private String email;
     private String address;
 
+    // The constructor creates a supplier and fills in its information
     public Supplier(int supplierId, String name, String phone, String email, String address) {
         this.supplierId = supplierId;
         this.name = name;
@@ -14,6 +16,7 @@ public class Supplier {
         this.address = address;
     }
 
+    // The getters let other classes read the values
     public int getSupplierId() {
         return supplierId;
     }
@@ -32,5 +35,11 @@ public class Supplier {
 
     public String getAddress() {
         return address;
+    }
+
+    // A ComboBox uses toString() to know what text to show
+    @Override
+    public String toString() {
+        return name;
     }
 }
