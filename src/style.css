@@ -129,3 +129,17 @@
 .second-button:hover {
     -fx-background-color: #e5cbb9;
 }
+
+.section-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #770e12;
+}
+
+.date-picker {
+    -fx-pref-width: 160px;
+}
+
+.date-picker .text-field {
+    -fx-pref-width: 120px;
+}
