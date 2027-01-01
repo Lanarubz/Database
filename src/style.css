@@ -56,3 +56,37 @@
     -fx-font-weight: bold;
     -fx-text-fill: #cd0e2d;
 }
+
+/* Used by all screens */
+.screen {
+    -fx-padding: 24px;
+    -fx-spacing: 16px;
+}
+
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #e8d5c4;
+    -fx-selection-bar: #cd0e2d;
+    -fx-selection-bar-non-focused: #e6a3ac;
+}
+
+.table-view .column-header-background,
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: #770e12;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #fff8ee;
+    -fx-font-weight: bold;
+    -fx-alignment: center-left;
+}
+
+.table-row-cell {
+    -fx-cell-size: 36px;
+}
+
+.table-cell {
+    -fx-alignment: center-left;
+    -fx-padding: 0 8px;
+}
