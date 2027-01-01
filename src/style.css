@@ -152,3 +152,24 @@
     -fx-border-radius: 6px;
     -fx-padding: 3px;
 }
+
+/* Student B screens: low stock, total and charts */
+.table-row-cell.low-stock {
+    -fx-background-color: #fbdada;
+}
+
+.table-row-cell.low-stock:selected {
+    -fx-background-color: #cd0e2d;
+}
+
+.total-label {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #770e12;
+}
+
+.chart {
+    CHART_COLOR_1: #cd0e2d;
+    CHART_COLOR_2: #e0a458;
+    CHART_COLOR_3: #770e12;
+}

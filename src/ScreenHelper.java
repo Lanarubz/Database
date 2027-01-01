@@ -56,7 +56,9 @@ public class ScreenHelper {
 
     // Puts a label above a field
     public static VBox createField(String text, Region field, double width) {
-        field.setPrefWidth(width);
+        // style.css gives all the boxes one width, so min and max are needed here
+        field.setMinWidth(width);
+        field.setMaxWidth(width);
         return new VBox(4, new Label(text), field);
     }
 

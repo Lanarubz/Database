@@ -60,10 +60,10 @@ public class ReportScreen extends VBox {
 
     private HBox createFilters() {
         HBox filters = new HBox(12,
-                ScreenHelper.createField("Report", reportBox, 280),
-                ScreenHelper.createField("Branch", branchBox, 180),
-                ScreenHelper.createField("From", fromPicker, 125),
-                ScreenHelper.createField("To", toPicker, 125),
+                ScreenHelper.createField("Report", reportBox, 265),
+                ScreenHelper.createField("Branch", branchBox, 170),
+                ScreenHelper.createField("From", fromPicker, 120),
+                ScreenHelper.createField("To", toPicker, 120),
                 ScreenHelper.createButton("Show", "main-button", this::showReport));
         filters.setAlignment(Pos.BOTTOM_LEFT);
         return filters;
