@@ -153,9 +153,15 @@
     -fx-padding: 3px;
 }
 
+<<<<<<< HEAD
 /* Ingredients that are running low */
 .table-row-cell.low-stock {
     -fx-background-color: #ffe3a8;
+=======
+/* Student B screens: low stock, total and charts */
+.table-row-cell.low-stock {
+    -fx-background-color: #fbdada;
+>>>>>>> 607c98aa3d49be880c42adcc564a8e4a26b25c03
 }
 
 .table-row-cell.low-stock:selected {
@@ -163,6 +169,7 @@
 }
 
 .total-label {
+<<<<<<< HEAD
     -fx-font-size: 20px;
     -fx-font-weight: bold;
     -fx-text-fill: #cd0e2d;
@@ -170,4 +177,15 @@
 
 .text-field.small-field {
     -fx-pref-width: 110px;
+=======
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #770e12;
+}
+
+.chart {
+    CHART_COLOR_1: #cd0e2d;
+    CHART_COLOR_2: #e0a458;
+    CHART_COLOR_3: #770e12;
+>>>>>>> 607c98aa3d49be880c42adcc564a8e4a26b25c03
 }

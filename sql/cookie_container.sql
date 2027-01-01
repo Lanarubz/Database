@@ -269,11 +269,12 @@ INSERT INTO Dough_Type (name, unit) VALUES ('Vanilla Dough', 'kg');
 INSERT INTO Dough_Type (name, unit) VALUES ('Chocolate Dough', 'kg');
 INSERT INTO Dough_Type (name, unit) VALUES ('Brown Sugar Dough', 'kg');
 
-INSERT INTO Customer (name, phone, email) VALUES ('Ahmad Hasan', '0590000030', 'ahmad@example.com');
+INSERT INTO Customer (name, phone, email) VALUES ('Walk-in customer', NULL, NULL);
 INSERT INTO Customer (name, phone, email) VALUES ('Rana Odeh', '0590000031', 'rana@example.com');
 INSERT INTO Customer (name, phone, email) VALUES ('Khaled Zaid', '0590000032', NULL);
 INSERT INTO Customer (name, phone, email) VALUES ('Dana Qasem', '0590000033', 'dana@example.com');
 INSERT INTO Customer (name, phone, email) VALUES ('Sami Awad', '0590000034', NULL);
+INSERT INTO Customer (name, phone, email) VALUES ('Ahmad Hasan', '0590000030', 'ahmad@example.com');
 
 INSERT INTO Product (name, description, price, category_id, dough_type_id) VALUES ('Chocolate Chip Cookie', 'Vanilla cookie with chocolate chips', 5.00, 1, 1);
 INSERT INTO Product (name, description, price, category_id, dough_type_id) VALUES ('Sugar Cookie', 'Simple vanilla sugar cookie', 4.00, 1, 1);
